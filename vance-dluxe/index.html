@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vance D'Luxe · Fragrance House — Perfumes originales y decants en Colombia</title>
+  <meta name="description" content="Vance D'Luxe Fragrance House: perfumes originales en frasco completo y decants de 3, 5 y 10 ml. Envíos a todo Colombia.">
+  <meta name="theme-color" content="#0c0c0c">
+  <link rel="icon" type="image/png" href="assets/img/brand/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ============ CABECERA ============ -->
+  <header class="site-header" id="top">
+    <div class="announce" aria-live="polite">
+      <div class="announce__track" id="announceTrack">
+        <p class="announce__msg is-active">Envíos a todo Colombia</p>
+        <p class="announce__msg">Perfumes 100% originales</p>
+        <p class="announce__msg">Decants de 3, 5 y 10 ml o frasco completo</p>
+      </div>
+    </div>
+
+    <div class="mainbar">
+      <div class="mainbar__side">
+        <button class="icon-btn" id="searchBtn" aria-label="Buscar perfumes">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+        </button>
+      </div>
+      <a class="brand" href="#top" aria-label="Vance D'Luxe Fragrance House — inicio">
+        <img src="assets/img/brand/logo-wordmark.png" alt="Vance D'Luxe Fragrance House" width="816" height="223">
+      </a>
+      <div class="mainbar__side mainbar__side--right">
+        <button class="icon-btn cart-btn" id="cartBtn" aria-label="Abrir carrito">
+          <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+          <span class="cart-count" id="cartCount" hidden>0</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="catnav" aria-label="Categorías">
+      <ul class="catnav__list" id="catNav"></ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="hero__copy reveal">
+        <p class="eyebrow">Fragrance House</p>
+        <h1>Perfumes originales,<br><em>a tu manera.</em></h1>
+        <p class="hero__lead">Descubre fragancias de las mejores casas árabes y de diseñador. Llévate el frasco completo o pruébalas primero en decants de 3, 5 y 10&nbsp;ml.</p>
+        <div class="hero__cta">
+          <a class="btn btn--dark" href="#catalogo">Ver catálogo</a>
+          <a class="btn btn--ghost" href="#formatos">Cómo funcionan los decants</a>
+        </div>
+        <ul class="hero__pills">
+          <li>100% originales</li>
+          <li>Envíos a todo Colombia</li>
+          <li>Decants desde 3&nbsp;ml</li>
+        </ul>
+      </div>
+
+      <div class="hero__stage reveal" id="heroStage" aria-roledescription="carrusel">
+        <div class="hero__disc"></div>
+        <div class="hero__slides" id="heroSlides"></div>
+        <div class="hero__caption" id="heroCaption"></div>
+        <div class="hero__dots" id="heroDots" role="tablist" aria-label="Perfumes destacados"></div>
+      </div>
+    </section>
+
+    <!-- ============ CINTA ============ -->
+    <div class="ribbon" aria-hidden="true">
+      <div class="ribbon__inner">
+        <span>100% originales</span><i>✦</i><span>Envíos a todo Colombia</span><i>✦</i><span>Decants 3 · 5 · 10 ml</span><i>✦</i><span>Frascos completos</span><i>✦</i>
+        <span>100% originales</span><i>✦</i><span>Envíos a todo Colombia</span><i>✦</i><span>Decants 3 · 5 · 10 ml</span><i>✦</i><span>Frascos completos</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ============ CATÁLOGO ============ -->
+    <section class="section catalog" id="catalogo">
+      <div class="section__head reveal">
+        <p class="eyebrow">Catálogo</p>
+        <h2>Elige tu próxima fragancia</h2>
+      </div>
+
+      <div class="toolbar reveal">
+        <label class="search">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+          <input type="search" id="searchInput" placeholder="Buscar por nombre o marca" autocomplete="off">
+        </label>
+        <div class="chips" id="brandChips" role="group" aria-label="Filtrar por marca"></div>
+        <label class="select">
+          <span class="sr-only">Ordenar por</span>
+          <select id="sortSelect">
+            <option value="destacados">Destacados</option>
+            <option value="nombre">Nombre (A–Z)</option>
+            <option value="marca">Marca</option>
+          </select>
+        </label>
+      </div>
+
+      <p class="result-count" id="resultCount" aria-live="polite"></p>
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="empty" hidden>
+        <p>No encontramos perfumes con esa búsqueda.</p>
+        <button class="btn btn--ghost" id="clearFilters">Limpiar filtros</button>
+      </div>
+    </section>
+
+    <!-- ============ FORMATOS ============ -->
+    <section class="section formats" id="formatos">
+      <div class="section__head reveal">
+        <p class="eyebrow">Formatos</p>
+        <h2>Prueba primero, enamórate después</h2>
+        <p class="section__lead">Cada perfume está disponible en cuatro formatos. Los decants son una porción real del perfume original, ideales para probar, viajar o armar tu colección sin gastar de más.</p>
+      </div>
+
+      <div class="formats__grid">
+        <article class="format reveal">
+          <svg class="format__ico" viewBox="0 0 64 96" aria-hidden="true"><rect x="24" y="6" width="16" height="12" rx="2"/><rect x="28" y="18" width="8" height="6"/><rect x="18" y="24" width="28" height="64" rx="6"/><path d="M18 62h28" class="liq"/></svg>
+          <h3>3 ml</h3>
+          <p class="format__tag">Decant</p>
+          <p>La forma más fácil de probar un perfume nuevo en tu piel.</p>
+        </article>
+        <article class="format reveal">
+          <svg class="format__ico" viewBox="0 0 64 96" aria-hidden="true"><rect x="24" y="4" width="16" height="12" rx="2"/><rect x="28" y="16" width="8" height="6"/><rect x="16" y="22" width="32" height="68" rx="6"/><path d="M16 54h32" class="liq"/></svg>
+          <h3>5 ml</h3>
+          <p class="format__tag">Decant</p>
+          <p>Para varios días de uso o para llevar en el bolso.</p>
+        </article>
+        <article class="format reveal">
+          <svg class="format__ico" viewBox="0 0 64 96" aria-hidden="true"><rect x="24" y="2" width="16" height="12" rx="2"/><rect x="28" y="14" width="8" height="6"/><rect x="12" y="20" width="40" height="72" rx="7"/><path d="M12 44h40" class="liq"/></svg>
+          <h3>10 ml</h3>
+          <p class="format__tag">Decant</p>
+          <p>Semanas de uso: ideal si ya sabes que te encanta.</p>
+        </article>
+        <article class="format format--full reveal">
+          <svg class="format__ico" viewBox="0 0 64 96" aria-hidden="true"><circle cx="32" cy="9" r="7"/><rect x="28" y="16" width="8" height="6"/><rect x="8" y="22" width="48" height="70" rx="8"/><path d="M8 32h48" class="liq"/></svg>
+          <h3>Frasco completo</h3>
+          <p class="format__tag">Original</p>
+          <p>El perfume tal como sale de la casa, listo para regalar o para ti.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ NOSOTROS ============ -->
+    <section class="about" id="nosotros">
+      <div class="about__inner">
+        <img class="about__logo reveal" src="assets/img/brand/logo-full.png" alt="Vance D'Luxe Fragrance House" loading="lazy" width="903" height="542">
+        <div class="about__copy reveal">
+          <p class="eyebrow eyebrow--gold">La casa</p>
+          <h2>Una perfumería hecha para descubrir</h2>
+          <p>En Vance D'Luxe Fragrance House creemos que encontrar tu aroma debe ser un placer, no un riesgo. Por eso reunimos perfumes originales y te dejamos elegir el tamaño: desde un decant para probar hasta el frasco completo.</p>
+          <ul class="about__list">
+            <li><strong>Originales</strong><span>Fragancias auténticas de casas reconocidas.</span></li>
+            <li><strong>Flexibles</strong><span>Decants de 3, 5 y 10 ml o frasco completo.</span></li>
+            <li><strong>En toda Colombia</strong><span>Envíos a todo el país.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ PIE ============ -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <img src="assets/img/brand/logo-wordmark.png" alt="Vance D'Luxe Fragrance House" loading="lazy" width="816" height="223">
+      </div>
+      <div class="footer__col">
+        <h4>Explorar</h4>
+        <a href="#catalogo" data-cat="todos">Todo el catálogo</a>
+        <a href="#catalogo" data-cat="fresco">Frescos</a>
+        <a href="#catalogo" data-cat="dulce">Dulces</a>
+        <a href="#catalogo" data-cat="amaderado">Amaderados</a>
+      </div>
+      <div class="footer__col">
+        <h4>Información</h4>
+        <a href="#formatos">Decants y frascos</a>
+        <a href="#nosotros">La casa</a>
+        <span class="footer__soon">Contacto · próximamente</span>
+      </div>
+    </div>
+    <p class="footer__legal">© <span id="year">2026</span> Vance D'Luxe Fragrance House. Todos los derechos reservados.<br>Las marcas y fotografías de producto pertenecen a sus respectivos titulares.</p>
+  </footer>
+
+  <!-- ============ MODAL DE PRODUCTO ============ -->
+  <div class="overlay" id="productOverlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="pmName" id="productModal">
+      <button class="modal__close" id="productClose" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <div class="modal__media" id="pmMedia"></div>
+      <div class="modal__body" id="pmBody"></div>
+    </div>
+  </div>
+
+  <!-- ============ CARRITO ============ -->
+  <div class="overlay overlay--drawer" id="cartOverlay" hidden>
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" id="cartDrawer">
+      <header class="drawer__head">
+        <h3 id="cartTitle">Tu carrito</h3>
+        <button class="modal__close modal__close--inline" id="cartClose" aria-label="Cerrar carrito">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <div class="drawer__items" id="cartItems"></div>
+      <footer class="drawer__foot" id="cartFoot"></footer>
+    </aside>
+  </div>
+
+  <!-- ============ AVISO PEDIDO ============ -->
+  <div class="overlay overlay--center" id="noticeOverlay" hidden>
+    <div class="notice" role="dialog" aria-modal="true" aria-labelledby="noticeTitle">
+      <h3 id="noticeTitle">Muy pronto</h3>
+      <p>Estamos terminando de configurar los canales para finalizar tu pedido. Tu selección queda guardada en el carrito.</p>
+      <button class="btn btn--dark" id="noticeClose">Entendido</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
