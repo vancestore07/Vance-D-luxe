@@ -48,7 +48,11 @@
 
   /* ---------- Cabecera ---------- */
   var header = $(".site-header");
-  window.addEventListener("scroll", function () { header.classList.toggle("is-scrolled", window.scrollY > 40); }, { passive: true });
+  window.addEventListener("scroll", function () {
+    var y = window.scrollY, on = header.classList.contains("is-scrolled");
+    if (!on && y > 90) header.classList.add("is-scrolled");
+    else if (on && y < 20) header.classList.remove("is-scrolled");
+  }, { passive: true });
 
   // Mensajes rotativos de la barra superior
   (function () {
@@ -109,8 +113,8 @@
   }
 
   function cardHTML(p, i) {
-    var mp = minPrice(p);
-    var price = mp != null ? "<small>Desde</small> " + money(mp) : "<small>Precio por definir</small>";
+    var fp = p.prices.full;
+    var price = fp != null ? "<small>Frasco " + esc(p.fullSize) + "</small> · <strong>" + money(fp) + "</strong>" : "<small>Precio por definir</small>";
     var chips = CFG.sizes.map(function (s) { return "<span>" + esc(s.short) + "</span>"; }).join("");
     return '<button class="card" data-id="' + p.id + '" style="animation-delay:' + (i * 70) + 'ms" aria-label="Ver ' + esc(p.name) + '">' +
       '<div class="card__media">' +
@@ -192,9 +196,10 @@
       '<button class="btn btn--dark" id="pmAdd">Agregar al carrito</button></div>' +
       '<p class="pm__total">Total: <b>' + total + "</b></p>";
   }
-  function openProduct(id) {
+  function openProduct(id, size) {
     var p = productById(id); if (!p) return;
-    pm = { product: p, size: "d5", qty: 1 };
+    var firstPriced = CFG.sizes.filter(function (z) { return p.prices[z.id] != null; })[0];
+    pm = { product: p, size: size || (firstPriced ? firstPriced.id : "d5"), qty: 1 };
     $("#pmMedia").innerHTML = (p.badge ? '<span class="card__badge">' + esc(p.badge) + "</span>" : "") + '<img src="' + p.image + '" alt="' + esc(p.brand + " " + p.name) + '">';
     renderModalBody();
     openOverlay($("#productOverlay"), "#productClose");
@@ -275,6 +280,47 @@
     var open = $$(".overlay").filter(function (o) { return !o.hidden; });
     if (open.length) closeOverlay(open[open.length - 1]);
   });
+
+  /* ---------- Detalle de formatos (decants) ---------- */
+  function openFormat(id) {
+    var sz = sizeById(id); if (!sz) return;
+    var ico = $('.format[data-size="' + id + '"] .format__ico');
+    $("#fmArt").innerHTML = (ico ? ico.outerHTML : "") + "<b>" + esc(id === "full" ? "100 ml" : sz.short) + "</b><span>" + esc(sz.tag) + "</span>";
+    var rows = PRODUCTS.map(function (p) {
+      var pr = p.prices[id];
+      return '<button class="fm__row" data-pid="' + p.id + '"><span class="fm__thumb"><img src="' + p.image + '" alt=""></span>' +
+        "<span><small>" + esc(p.brand) + "</small><strong>" + esc(p.name) + "</strong></span>" +
+        '<span class="fm__price ' + (pr == null ? "is-tbd" : "") + '">' + (pr == null ? "Precio por definir" : money(pr)) + "</span></button>";
+    }).join("");
+    $("#fmBody").innerHTML =
+      '<p class="pm__brand">Formato</p><h2 class="pm__name" id="fmTitle">' + esc(sz.title) + "</h2>" +
+      '<p class="pm__desc">' + esc(sz.text) + "</p>" +
+      '<div class="fm__stats"><div class="fm__stat"><small>Rinde</small><b>' + esc(sz.sprays) + '</b></div><div class="fm__stat"><small>Duración</small><b>' + esc(sz.uses) + '</b></div><div class="fm__stat"><small>Ideal para</small><b>' + esc(sz.ideal) + "</b></div></div>" +
+      '<div><p class="pm__label">Elige el perfume en este formato</p><div class="fm__list">' + rows + "</div></div>" +
+      '<p class="pm__total">Rocíos y usos aproximados (≈ 3 rocíos por uso).</p>';
+    openOverlay($("#formatOverlay"), "#formatClose");
+    $("#formatOverlay")._fmt = id;
+  }
+  $$(".format[data-size]").forEach(function (b) { b.addEventListener("click", function () { openFormat(b.dataset.size); }); });
+  $("#fmBody").addEventListener("click", function (e) {
+    var r = e.target.closest("[data-pid]"); if (!r) return;
+    var size = $("#formatOverlay")._fmt;
+    closeOverlay($("#formatOverlay"));
+    setTimeout(function () { openProduct(r.dataset.pid, size); }, 400);
+  });
+  $("#formatClose").addEventListener("click", function () { closeOverlay($("#formatOverlay")); });
+  $("#formatOverlay").addEventListener("mousedown", function (e) { if (e.target === this) closeOverlay(this); });
+
+  /* ---------- Redes sociales ---------- */
+  (function () {
+    var S = CFG.social || {}, out = "";
+    var ig = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>';
+    var tk = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.3 2.3 1.7 3.8 4 4v3.1c-1.5 0-2.9-.4-4-1.2v6.2a5.9 5.9 0 1 1-5.9-5.9c.3 0 .6 0 .9.1v3.2a2.8 2.8 0 1 0 1.9 2.6V3h3.1Z"/></svg>';
+    var clean = function (u) { return String(u || "").replace(/^@/, "").trim(); };
+    if (clean(S.instagram)) out += '<a class="social" href="https://www.instagram.com/' + encodeURIComponent(clean(S.instagram)) + '" target="_blank" rel="noopener">' + ig + "<span>@" + esc(clean(S.instagram)) + "</span></a>";
+    if (clean(S.tiktok)) out += '<a class="social" href="https://www.tiktok.com/@' + encodeURIComponent(clean(S.tiktok)) + '" target="_blank" rel="noopener">' + tk + "<span>@" + esc(clean(S.tiktok)) + "</span></a>";
+    var box = $("#socials"); if (box) { if (out) box.innerHTML = out; else box.closest(".footer__col").hidden = true; }
+  })();
 
   /* ---------- Animación de entrada ---------- */
   var io = "IntersectionObserver" in window ? new IntersectionObserver(function (en) {

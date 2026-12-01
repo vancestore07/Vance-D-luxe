@@ -120,30 +120,40 @@
       </div>
 
       <div class="formats__grid">
-        <article class="format reveal">
+        <button type="button" class="format reveal" data-size="d3" aria-label="Ver detalles del formato">
           <svg class="format__ico" viewBox="0 0 64 96" aria-hidden="true"><rect x="24" y="6" width="16" height="12" rx="2"/><rect x="28" y="18" width="8" height="6"/><rect x="18" y="24" width="28" height="64" rx="6"/><path d="M18 62h28" class="liq"/></svg>
           <h3>3 ml</h3>
           <p class="format__tag">Decant</p>
           <p>La forma más fácil de probar un perfume nuevo en tu piel.</p>
-        </article>
-        <article class="format reveal">
+        <span class="format__more">Ver detalles <i>+</i></span></button>
+        <button type="button" class="format reveal" data-size="d5" aria-label="Ver detalles del formato">
           <svg class="format__ico" viewBox="0 0 64 96" aria-hidden="true"><rect x="24" y="4" width="16" height="12" rx="2"/><rect x="28" y="16" width="8" height="6"/><rect x="16" y="22" width="32" height="68" rx="6"/><path d="M16 54h32" class="liq"/></svg>
           <h3>5 ml</h3>
           <p class="format__tag">Decant</p>
           <p>Para varios días de uso o para llevar en el bolso.</p>
-        </article>
-        <article class="format reveal">
+        <span class="format__more">Ver detalles <i>+</i></span></button>
+        <button type="button" class="format reveal" data-size="d10" aria-label="Ver detalles del formato">
           <svg class="format__ico" viewBox="0 0 64 96" aria-hidden="true"><rect x="24" y="2" width="16" height="12" rx="2"/><rect x="28" y="14" width="8" height="6"/><rect x="12" y="20" width="40" height="72" rx="7"/><path d="M12 44h40" class="liq"/></svg>
           <h3>10 ml</h3>
           <p class="format__tag">Decant</p>
           <p>Semanas de uso: ideal si ya sabes que te encanta.</p>
-        </article>
-        <article class="format format--full reveal">
+        <span class="format__more">Ver detalles <i>+</i></span></button>
+        <button type="button" class="format format--full reveal" data-size="full" aria-label="Ver detalles del formato">
           <svg class="format__ico" viewBox="0 0 64 96" aria-hidden="true"><circle cx="32" cy="9" r="7"/><rect x="28" y="16" width="8" height="6"/><rect x="8" y="22" width="48" height="70" rx="8"/><path d="M8 32h48" class="liq"/></svg>
           <h3>Frasco completo</h3>
           <p class="format__tag">Original</p>
           <p>El perfume tal como sale de la casa, listo para regalar o para ti.</p>
-        </article>
+        <span class="format__more">Ver detalles <i>+</i></span></button>
+      </div>
+
+      <div class="faq reveal">
+        <h3 class="faq__title">Preguntas frecuentes</h3>
+        <details class="faq__item"><summary>¿Qué es un decant?</summary><p>Es una porción del perfume original que se pasa del frasco a un envase pequeño para que puedas probarlo, llevarlo de viaje o usarlo sin comprar el frasco completo.</p></details>
+        <details class="faq__item"><summary>¿Huele igual que el frasco?</summary><p>Sí. Es el mismo perfume original, solo en menor cantidad. Lo que cambia es el envase y el precio.</p></details>
+        <details class="faq__item"><summary>¿Cuánto rinde cada tamaño?</summary><p>Como referencia, 3&nbsp;ml son unos 30 rocíos, 5&nbsp;ml unos 50 y 10&nbsp;ml unos 100. Depende de cuántos rocíos uses por vez.</p></details>
+        <details class="faq__item"><summary>¿Cómo conservo mi decant?</summary><p>Guárdalo bien tapado, lejos del sol directo y del calor. Un lugar fresco y oscuro, como un cajón, alarga la vida del perfume.</p></details>
+        <details class="faq__item"><summary>¿Puedo pedir varios tamaños o perfumes juntos?</summary><p>Claro. Agrega al carrito los formatos y perfumes que quieras, cada uno con su cantidad.</p></details>
+        <details class="faq__item"><summary>¿Hacen envíos a mi ciudad?</summary><p>Hacemos envíos a todo Colombia.</p></details>
       </div>
     </section>
 
@@ -182,7 +192,11 @@
         <h4>Información</h4>
         <a href="#formatos">Decants y frascos</a>
         <a href="#nosotros">La casa</a>
-        <span class="footer__soon">Contacto · próximamente</span>
+        <span class="footer__soon">WhatsApp · próximamente</span>
+      </div>
+      <div class="footer__col footer__social">
+        <h4>Síguenos</h4>
+        <div class="socials" id="socials"></div>
       </div>
     </div>
     <p class="footer__legal">© <span id="year">2026</span> Vance D'Luxe Fragrance House. Todos los derechos reservados.<br>Las marcas y fotografías de producto pertenecen a sus respectivos titulares.</p>
@@ -196,6 +210,17 @@
       </button>
       <div class="modal__media" id="pmMedia"></div>
       <div class="modal__body" id="pmBody"></div>
+    </div>
+  </div>
+
+  <!-- ============ MODAL DE FORMATO ============ -->
+  <div class="overlay" id="formatOverlay" hidden>
+    <div class="modal modal--format" role="dialog" aria-modal="true" aria-labelledby="fmTitle">
+      <button class="modal__close" id="formatClose" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <div class="fmodal__art" id="fmArt"></div>
+      <div class="modal__body" id="fmBody"></div>
     </div>
   </div>
 

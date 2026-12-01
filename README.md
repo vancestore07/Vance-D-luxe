@@ -44,11 +44,15 @@ Mientras un precio sea `null`, la página muestra **"Precio por definir"**. El c
 2. En `js/products.js`, copia un bloque `{ ... }` completo y cambia `id`, `brand`, `name`, `image`, `tags`, `description`, `notes` y `prices`.
 3. `tags` define en qué categorías aparece: `fresco`, `dulce`, `amaderado`, `limitada`.
 
-> Las descripciones y notas olfativas son un borrador: revísalas con la ficha oficial de cada perfume.
+> Las notas olfativas salen de fichas publicadas por tiendas y casas de perfume; revísalas con la ficha oficial de cada perfume antes de publicar.
+
+## Redes sociales
+
+En `js/config.js`, dentro de `social`, ya está el Instagram (`vance_parfums`). Cuando tengas el usuario de TikTok, escríbelo en `tiktok` y el icono aparece solo en el pie de página. Si un campo queda vacío, ese icono no se muestra.
 
 ## Contacto (pendiente)
 
-Por ahora **no hay** Instagram ni número de contacto en el sitio. El botón "Finalizar pedido" muestra un aviso "Muy pronto".
+Por ahora **no hay** número de WhatsApp en el sitio. El botón "Finalizar pedido" muestra un aviso "Muy pronto".
 Cuando esté listo, en `js/config.js` escribe el número en `whatsappNumber` (con indicativo, sin signos, ej. `"57XXXXXXXXXX"`) y el botón armará solo el mensaje del pedido por WhatsApp.
 
 ## Probarlo en tu computador
