@@ -23,22 +23,44 @@
   var saveCart = function () { try { localStorage.setItem("vance_cart", JSON.stringify(cart)); } catch (e) {} };
 
   /* ---------- Utilidades de interfaz ---------- */
-  var lastFocus = null;
-  function openOverlay(el, focusSel) {
-    lastFocus = document.activeElement;
-    el.hidden = false;
+  // Abrir / cerrar ventanas (modal, carrito, avisos) sin saltos:
+  //  - se compensa el ancho de la barra de scroll al bloquear la página
+  //  - el foco se devuelve sin mover el scroll
+  //  - el tiempo de cierre coincide con la animación
+  var CLOSE_MS = 480;
+  var isOpen = function (o) { return !o.hidden && !o._closing; };
+  function lockScroll() {
+    if (document.body.classList.contains("no-scroll")) return;
+    var sw = window.innerWidth - document.documentElement.clientWidth;
+    if (sw > 0) document.body.style.paddingRight = sw + "px";
     document.body.classList.add("no-scroll");
-    requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add("is-open"); }); });
+  }
+  function unlockScroll() {
+    if ($$(".overlay").some(isOpen)) return;
+    document.body.classList.remove("no-scroll");
+    document.body.style.paddingRight = "";
+  }
+  function openOverlay(el, focusSel) {
+    clearTimeout(el._t); el._closing = false;
+    var act = document.activeElement, host = act && act.closest ? act.closest(".overlay") : null;
+    el._ret = host && host._ret ? host._ret : act;
+    lockScroll();
+    el.hidden = false;
+    void el.offsetWidth; // fuerza el primer cuadro para que la animación arranque suave
+    requestAnimationFrame(function () { el.classList.add("is-open"); });
     var f = focusSel && $(focusSel, el);
-    if (f) setTimeout(function () { f.focus(); }, 60);
+    if (f) setTimeout(function () { try { f.focus({ preventScroll: true }); } catch (e) {} }, 80);
   }
   function closeOverlay(el) {
+    if (el.hidden || el._closing) return;
+    el._closing = true;
     el.classList.remove("is-open");
-    setTimeout(function () {
-      el.hidden = true;
-      if (!$$(".overlay").some(function (o) { return !o.hidden; })) document.body.classList.remove("no-scroll");
-    }, 380);
-    if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
+    el._t = setTimeout(function () {
+      el.hidden = true; el._closing = false;
+      unlockScroll();
+    }, CLOSE_MS);
+    var r = el._ret; el._ret = null;
+    if (r && r.focus && document.body.contains(r) && !r.closest(".overlay")) { try { r.focus({ preventScroll: true }); } catch (e) {} }
   }
   var toastT;
   function toast(msg) {
@@ -48,11 +70,6 @@
 
   /* ---------- Cabecera ---------- */
   var header = $(".site-header");
-  window.addEventListener("scroll", function () {
-    var y = window.scrollY, on = header.classList.contains("is-scrolled");
-    if (!on && y > 90) header.classList.add("is-scrolled");
-    else if (on && y < 20) header.classList.remove("is-scrolled");
-  }, { passive: true });
 
   // Mensajes rotativos de la barra superior
   (function () {
@@ -211,7 +228,7 @@
     else if (e.target.closest("#pmAdd")) {
       addToCart(pm.product.id, pm.size, pm.qty);
       closeOverlay($("#productOverlay"));
-      setTimeout(openCart, 420);
+      setTimeout(openCart, 160);
     }
   });
   $("#productClose").addEventListener("click", function () { closeOverlay($("#productOverlay")); });
@@ -238,7 +255,7 @@
     items.innerHTML = cart.map(function (l, i) {
       var p = productById(l.id), s = sizeById(l.size), pr = p.prices[l.size];
       if (pr == null) tbd = true; else sum += pr * l.qty;
-      return '<div class="line"><div class="line__img"><img src="' + p.image + '" alt=""></div><div>' +
+      return '<div class="line" style="--i:' + i + '"><div class="line__img"><img src="' + p.image + '" alt=""></div><div>' +
         '<p class="line__brand">' + esc(p.brand) + '</p><p class="line__name">' + esc(p.name) + "</p>" +
         '<p class="line__size">' + esc(l.size === "full" ? "Frasco " + p.fullSize : s.label) + "</p>" +
         '<div class="line__ctrl"><div class="qty"><button data-i="' + i + '" data-d="-1" aria-label="Menos">−</button><span>' + l.qty + '</span><button data-i="' + i + '" data-d="1" aria-label="Más">+</button></div>' +
@@ -250,7 +267,11 @@
       '<p class="drawer__note">Envíos a todo Colombia. El costo de envío se confirma al finalizar el pedido.</p>' +
       '<button class="btn btn--dark btn--block" id="checkoutBtn">Finalizar pedido</button>';
   }
-  function openCart() { openOverlay($("#cartOverlay"), "#cartClose"); }
+  function openCart() {
+    var box = $("#cartItems"); box.classList.add("enter");
+    setTimeout(function () { box.classList.remove("enter"); }, 900);
+    openOverlay($("#cartOverlay"), "#cartClose");
+  }
   $("#cartBtn").addEventListener("click", openCart);
   $("#cartClose").addEventListener("click", function () { closeOverlay($("#cartOverlay")); });
   $("#cartOverlay").addEventListener("mousedown", function (e) { if (e.target === this) closeOverlay(this); });
@@ -277,7 +298,7 @@
   // Esc cierra el overlay superior
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape") return;
-    var open = $$(".overlay").filter(function (o) { return !o.hidden; });
+    var open = $$(".overlay").filter(isOpen);
     if (open.length) closeOverlay(open[open.length - 1]);
   });
 
