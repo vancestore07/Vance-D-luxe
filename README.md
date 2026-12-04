@@ -85,3 +85,8 @@ python3 -m http.server 8000
 - Las tipografías (Cormorant Garamond y Jost) se cargan desde Google Fonts.
 - El carrito se guarda en el navegador de cada visitante (localStorage).
 - Las marcas y fotos de producto pertenecen a sus titulares.
+
+
+## WhatsApp y precios
+- El número está en `js/config.js` (`whatsappNumber`, formato 57XXXXXXXXXX). Alimenta el botón flotante, el pie de página y "Finalizar pedido".
+- Los precios de decants y frascos se editan en `js/products.js` (campo `prices`).

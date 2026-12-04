@@ -17,7 +17,7 @@ window.VANCE_PRODUCTS = [
     description: "Mandarina y naranja con un toque de azafrán y salvia al abrir, que se vuelve cálido y goloso con caramelo y haba tonka. Funda turquesa y tapa naranja, como un atardecer en botella.",
     notes: ["Mandarina", "Naranja", "Azafrán", "Caramelo", "Haba tonka"],
     fullSize: "100 ml",
-    prices: { d3: null, d5: null, d10: null, full: 209000 }
+    prices: { d3: 11900, d5: 16300, d10: 29000, full: 209000 }
   },
   {
     id: "hawas-ice",
@@ -31,7 +31,7 @@ window.VANCE_PRODUCTS = [
     description: "La versión helada del icónico Hawas: limón, manzana y bergamota con un hilo de anís al abrir, un corazón de ciruela y flor de azahar, y un fondo de almizcle y ámbar.",
     notes: ["Limón", "Manzana", "Bergamota", "Anís estrellado", "Ciruela", "Flor de azahar"],
     fullSize: "100 ml",
-    prices: { d3: null, d5: null, d10: null, full: 244900 }
+    prices: { d3: 13500, d5: 18600, d10: 33700, full: 244900 }
   },
   {
     id: "afnan-9pm",
@@ -45,7 +45,7 @@ window.VANCE_PRODUCTS = [
     description: "Dulce, cálido y nocturno. Abre con manzana, canela y lavanda, florece con azahar y termina en vainilla, haba tonka y ámbar. Un favorito para salir de noche.",
     notes: ["Manzana", "Canela", "Lavanda", "Vainilla", "Ámbar"],
     fullSize: "100 ml",
-    prices: { d3: null, d5: null, d10: null, full: 229000 }
+    prices: { d3: 12500, d5: 17400, d10: 30900, full: 229000 }
   },
   {
     id: "asad-bourbon",
@@ -59,6 +59,6 @@ window.VANCE_PRODUCTS = [
     description: "Cálido, especiado y goloso: pimienta rosa, lavanda y ciruela al abrir, cacao y nuez moscada en el corazón, y un fondo de vainilla bourbon, ámbar y vetiver.",
     notes: ["Pimienta rosa", "Lavanda", "Cacao", "Vainilla bourbon", "Ámbar"],
     fullSize: "100 ml",
-    prices: { d3: null, d5: null, d10: null, full: 220000 }
+    prices: { d3: 12200, d5: 16900, d10: 29900, full: 220000 }
   }
 ];

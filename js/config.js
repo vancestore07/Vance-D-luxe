@@ -19,7 +19,7 @@ window.VANCE_CONFIG = {
   // Cuando esté listo, escribe el número con indicativo y sin signos.
   // Ejemplo de formato: "57XXXXXXXXXX"
   // Si queda vacío, el botón "Finalizar pedido" muestra un aviso "Muy pronto".
-  whatsappNumber: "",
+  whatsappNumber: "573135761676",
 
   // Formatos en los que se vende cada perfume.
   // El 'id' debe coincidir con las llaves de 'prices' en products.js

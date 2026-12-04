@@ -31,14 +31,11 @@
   var isOpen = function (o) { return !o.hidden && !o._closing; };
   function lockScroll() {
     if (document.body.classList.contains("no-scroll")) return;
-    var sw = window.innerWidth - document.documentElement.clientWidth;
-    if (sw > 0) document.body.style.paddingRight = sw + "px";
     document.body.classList.add("no-scroll");
   }
   function unlockScroll() {
     if ($$(".overlay").some(isOpen)) return;
     document.body.classList.remove("no-scroll");
-    document.body.style.paddingRight = "";
   }
   function openOverlay(el, focusSel) {
     clearTimeout(el._t); el._closing = false;
@@ -292,6 +289,15 @@
     var msg = "Hola, quiero hacer este pedido en " + CFG.brandName + ":\n" + lines.join("\n");
     window.open("https://wa.me/" + num + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
   });
+  // Enlaces directos a WhatsApp (flotante y pie de página)
+  (function () {
+    var n = (CFG.whatsappNumber || "").replace(/\D/g, "");
+    var url = n ? "https://wa.me/" + n + "?text=" + encodeURIComponent("Hola, quiero información sobre los perfumes de " + CFG.brandName) : "";
+    ["waFloat", "footWa"].forEach(function (id) {
+      var el = document.getElementById(id); if (!el) return;
+      if (url) el.href = url; else el.hidden = true;
+    });
+  })();
   $("#noticeClose").addEventListener("click", function () { closeOverlay($("#noticeOverlay")); });
   $("#noticeOverlay").addEventListener("mousedown", function (e) { if (e.target === this) closeOverlay(this); });
 
